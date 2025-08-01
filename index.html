@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แอพเช็คอินเข้าทำงาน</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1 class="text-center mb-4">ระบบเช็คอินเข้าทำงาน</h1>
+        <div class="card p-4 shadow-sm">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <h3 class="text-center">ถ่ายภาพเช็คอิน</h3>
+                    <video id="video" width="100%" height="auto" autoplay class="rounded border"></video>
+                    <canvas id="canvas" style="display:none;"></canvas>
+                    <div class="d-grid gap-2 mt-3">
+                        <button id="snap" class="btn btn-primary btn-lg">ถ่ายภาพ</button>
+                    </div>
+                    <div class="mt-3 text-center" id="capturedImageContainer" style="display:none;">
+                        <h5>รูปภาพที่ถ่าย:</h5>
+                        <img id="capturedImage" src="" alt="Captured Image" class="img-fluid rounded border">
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <h3 class="text-center">ข้อมูลเช็คอิน</h3>
+                    <div class="form-group mb-3">
+                        <label for="userName">ชื่อผู้ใช้งาน:</label>
+                        <input type="text" id="userName" class="form-control" placeholder="กรุณาใส่ชื่อของคุณ">
+                    </div>
+                    <p class="mb-2">เวลาปัจจุบัน: <strong id="currentTime"></strong></p>
+                    <p class="mb-2">สถานะตำแหน่ง: <strong id="locationStatus" class="text-muted">กำลังตรวจสอบตำแหน่ง...</strong></p>
+                    <div class="d-grid gap-2">
+                        <button id="checkInBtn" class="btn btn-success btn-lg" disabled>เช็คอินเข้างาน</button>
+                        <button id="checkOutBtn" class="btn btn-warning btn-lg" disabled>เช็คเอาท์ออกงาน</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="mt-5 text-center">ประวัติการเช็คอิน</h2>
+        <div class="card p-4 shadow-sm mt-3">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th>ลำดับ</th>
+                            <th>ชื่อผู้ใช้งาน</th>
+                            <th>เวลาเช็คอิน</th>
+                            <th>เวลาเช็คเอาท์</th>
+                            <th>รูปภาพ</th>
+                            <th>พิกัด</th>
+                        </tr>
+                    </thead>
+                    <tbody id="checkinHistory">
+                        </tbody>
+                </table>
+            </div>
+            <div class="d-grid gap-2 mt-3">
+                <button id="clearHistoryBtn" class="btn btn-danger">ล้างประวัติทั้งหมด</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
